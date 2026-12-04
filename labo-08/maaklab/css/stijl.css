@@ -1,10 +1,165 @@
 /* stijl.css - labo 8, maaklab (reset.css and fonts.css are linked before this file) */
 
 /* === tokens: colours, fonts, sizes, and one duration and one curve (8.1) === */
-:root {
 
+:root {
+    --oppervlak: hsl(210 20% 97%);
+    --inkt: hsl(215 30% 14%);
+    --gedempt: hsl(215 10% 42%);
+    --accent: hsl(215 70% 40%);
+    --accent-donker: hsl(215 70% 30%);
+    --lijn: hsl(210 15% 84%);
+
+    --duur: 200ms;
+    --curve: ease-out;
+
+    --hoeken: 0.5rem;
+
+    --font-body: "Atkinson Hyperlegible", sans-serif;
+
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --text-xxxl: 2.441rem;
+
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+}
+body{
+    height: 100svh;
+    font-family: var(--font-body);
+    color: var(--inkt);
+    background-color: var(--oppervlak);
+    display: grid;
+    grid-template-rows: auto 1fr 1fr;
+}
+.kop{
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-m) var(--space-l);
+    border-bottom: 1px solid lightgrey;
+}
+.naam{
+    font-size: var(--text-l);
+    font-weight: bold;
+}
+nav ul{
+    display: flex;
+    gap: var(--space-m);
+    list-style: none;
+}
+nav a{
+    text-decoration: none;
+    color: inherit;
+    font-family: inherit;
+    font-weight: bold;
+    padding: var(--space-xs) 0;
+    position: relative;
+    transform-origin: left;
+    transition: color var(--duur) var(--curve);
 }
 
+nav a::after{
+    content: "";
+    display: block;
+    background-color: var(--accent);
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duur) var(--curve);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    
+}   
+nav a:hover::after,
+nav a:focus-visible::after {
+    transform: scaleX(1);
+}
+nav a:focus-visible, nav a:hover{
+  color: var(--accent);
+}
+main{
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-l);
+}
+h2{
+    font-size: var(--text-xl);
+    padding-bottom: var(--space-l);
+}
+h2::after{
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 0.25rem;
+    background-color: var(--accent);
+}
+.kaarten{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-l);
+    list-style: none;
+    padding: 0;
+}
+.kaart{
+    min-width: 15rem;
+    background-color: white;
+    border: 1px solid lightgrey;
+    border-radius: var(--hoeken);
+    padding: var(--space-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    transition: all var(--duur) var(--curve);
+}
+.kaart:hover, .kaart:focus-within{
+    transform: translateX(0.25rem);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);
+}
+.datum{
+    font-size: var(--text-s);
+    color: var(--accent);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+h3{
+    font-size: var(--text-l);
+    line-height: 1.3;
+}
+h3+p{
+    color: var(--gedempt);
+}
+.knop{
+    margin-top: auto;
+    text-decoration: none;
+    background-color: var(--accent);
+    color: var(--oppervlak);
+    font-weight: bold;
+    padding: var(--space-s) var(--space-l);
+    border-radius: var(--hoeken);
+    max-width: 10rem;
+    text-align: center;
+    transition: background-color var(--duur) var(--curve), transform var(--duur) var(--curve);
+}
+.knop:hover, .knop:focus-visible{
+    background-color: var(--accent-donker);
+}
+.knop:active{
+    transform: scale(0.96);
+}
+#contact{
+    color: var(--gedempt);
+    padding: var(--space-m) var(--space-l);
+    border-top:1px solid lightgrey;
+}
 /* === base === */
 
 /* === header: links with an underline that grows from the left (8.3, 8.6) === */

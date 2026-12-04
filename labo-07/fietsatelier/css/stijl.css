@@ -144,8 +144,12 @@ h3+p{
     min-width: 14rem;
     display: grid;
     gap:var(--space-s);
+    transition: transform 500ms ease-in-out, box-shadow 500ms ease-in-out;
 }
-
+.kaart:hover{
+    transform: translate(0.5rem, -1rem);
+    box-shadow: 10px 10px 10px;
+}
 
 
 
