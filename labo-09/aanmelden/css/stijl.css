@@ -2,10 +2,163 @@
 
 /* === tokens: colours, the font, sizes, one duration and one curve; accent-color for the checkbox (9.7) === */
 :root {
+  --color-pagina: hsl(230 20% 94%);
+  --color-paneel-licht: hsl(230 35% 24%);   /* the panel runs from this colour ... */
+  --color-paneel: hsl(230 35% 14%);         /* ... to this one: same hue, ten points darker (8.7) */
+  --color-ink: hsl(230 30% 94%);
+  --color-muted: hsl(230 15% 72%);
+  --color-accent: hsl(225 90% 72%);
+  --color-accent-licht: hsl(225 90% 82%);
+  --color-veld: hsl(230 25% 30%);
+  --color-line: hsl(230 20% 48%);
+  --color-fout: hsl(15 95% 72%);
+
+  --font-body: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --radius: 0.5rem;
+
+  --duur: 200ms;
+  --curve: ease-out;
+
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+
+  accent-color: var(--color-accent);      /* the checkbox in the house colour (9.7) */
+}
+body{
+    
+}
+.paneel{
+    height: 100svh;
+    padding: var(--space-l);
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-paneel);
+    background-image: repeating-linear-gradient(var(--color-paneel-licht), var(--color-paneel)) ;
 
 }
+.merk{
+    font-weight: 700;
+    font-size: var(--text-l);
+    padding-bottom: var(--space-l);
+}
+.tabs{
+    display: flex;
+    gap: var(--space-m);
+    padding-bottom: var(--space-l);
+    list-style: none;
+    padding-left: 0;
+}
+.tabs a {
+    font-size: var(--text-s);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+    text-decoration: none;
+    padding: var(--space-xs);
+    border-bottom: 2px solid transparent;
+}
+.tabs a[aria-current="page"]{
+    color: var(--color-ink);
+    border-bottom-color:var(--color-accent);
+}
+.tabs a:hover, .tabs a:focus-visible{
+    color: var(--color-ink);
+}
+form{
+    display: grid;
+    gap: var(--space-m);
+}
+.veld{
+    display: grid;
+    gap: var(--space-xs);
+}
+label{
+    font-weight: 700;
+}
+.veld input{
+    padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background-color: var(--color-veld);
+    color: var(--color-ink);
+}
+.keuze{
+    display: flex;
+    gap: var(--space-s);
+}
+.keuze label{
+     font-weight: normal;
+}
+.keuze input{
+    width: 1.25rem;
+    height: 1.25rem;
+}
+.fout{
+    display: none;
+    color: var(--color-fout);
+    font-size: var(--text-s);
+}
+input:user-invalid{
+    border: 2px solid var(--color-fout);
+}
+.veld:has(:user-invalid) > label {
+  color: var(--color-fout);
+}
+.veld:has(:user-invalid) > .fout {
+  display: block;
+}
+button{
+    background-color: var(--color-accent);
+    color: var(--color-paneel);
+    font-weight: 700;
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius);
+    transition: transform var(--duur) var(--curve);
+}
+button:hover, button:focus-visible{
+    background-color: var(--color-accent-licht);
+}
+button:focus{
+    transform: scale(0.98);
+}
+.vergeten {
+    margin-top: var(--space-l);
+    border-top: 1px solid;
+    padding: var(--space-m);
+    font-size: var(--text-s);
+    text-align: center;
+}
+.vergeten a{
+     color: var(--color-accent);
+}
+.vergeten a:focus-visible, .vergeten a:hover{
+    color: var(--color-accent-licht);
+}
 
-/* === base: the phone. The panel fills the window (6.3), with a subtle gradient (8.7) === */
+
+@media(min-width:50rem){
+    body{
+        height: 100svh;
+        background-color: var(--color-pagina);
+        display: grid;
+        place-items: center;
+    }
+    .paneel{
+        height: 65%;
+        width: 24rem;
+        border-radius: var(--radius);
+        box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.3);
+    }
+    
+}
+/* === base: the phone. The panel fills the window (6.3), with a  subtle gradient (8.7) === */
 
 /* === one focus ring for everything that can take focus (9.7) === */
 
@@ -21,7 +174,15 @@
 @media (hover: hover) {
 
 }
-
-/* === from 50rem: a card in the middle of the page (6.4) === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* === from 50rem: a  card in the middle of the page (6.4) === */
 
 /* === reduced motion (8.5) === */
